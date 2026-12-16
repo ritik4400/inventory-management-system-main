@@ -1,0 +1,2 @@
+export function getStockStatus(quantity) { return quantity === 0 ? { label: 'Out of stock', className: 'out' } : quantity <= 5 ? { label: 'Low stock', className: 'low' } : { label: 'In stock', className: 'healthy' } }
+export default function StatusBadge({ quantity }) { const status = getStockStatus(quantity); return <span className={`status ${status.className}`}>{status.label}</span> }

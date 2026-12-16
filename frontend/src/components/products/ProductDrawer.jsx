@@ -1,0 +1,7 @@
+import { Edit3, X } from 'lucide-react'
+import StatusBadge from '../common/StatusBadge'
+
+export default function ProductDrawer({ product, onClose, onEdit }) {
+  if (!product) return null
+  return <div className="drawer-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}><aside className="product-drawer" role="dialog" aria-modal="true" aria-label="Product details"><header className="drawer-header"><div><span className="eyebrow">Product details</span><h3>{product.name}</h3></div><button className="icon-button" onClick={onClose} aria-label="Close details"><X size={18} /></button></header><div className="drawer-body"><div className="drawer-product-mark">{product.name.slice(0, 1).toUpperCase()}</div><div className="drawer-category">{product.categoryName}</div><dl className="detail-list"><div><dt>Quantity</dt><dd>{product.quantity}</dd></div><div><dt>Price</dt><dd>${Number(product.price).toLocaleString(undefined, { minimumFractionDigits: 2 })}</dd></div><div><dt>Status</dt><dd><StatusBadge quantity={product.quantity} /></dd></div><div><dt>Created</dt><dd>{new Date(product.createdDate).toLocaleDateString()}</dd></div><div><dt>Last updated</dt><dd>{new Date(product.updatedDate).toLocaleDateString()}</dd></div></dl></div><footer className="drawer-footer"><button className="primary-button" onClick={() => onEdit(product)}><Edit3 size={15} />Edit product</button></footer></aside></div>
+}
